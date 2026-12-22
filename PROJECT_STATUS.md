@@ -3,8 +3,8 @@
 - Date: 2026-12-22
 - Phase: 1 - Tactical combat prototype
 - Repository: https://github.com/Piezod/world-at-war-frontlines
-- Production URL: pending Cloudflare authentication
-- Preview URL: pending
+- Production URL: https://world-at-war-frontlines.pages.dev
+- Preview URL: https://217e83ba.world-at-war-frontlines.pages.dev
 
 ## Completed
 - Independent GitHub repository created.
