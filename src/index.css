@@ -1,125 +1,95 @@
 :root {
-  font-family: Inter, "Segoe UI", Arial, sans-serif;
-  color: #e8e6dc;
-  background: #141812;
+  font-family: "Segoe UI", Arial, sans-serif;
+  color: #ece9dc;
+  background: #20271f;
   font-synthesis: none;
-  text-rendering: optimizeLegibility;
 }
-
 * { box-sizing: border-box; }
+html, body, #root { width: 100%; height: 100%; margin: 0; overflow: hidden; }
+button { font: inherit; cursor: pointer; }
+button:focus-visible, .city:focus-visible { outline: 3px solid #e8bb67; outline-offset: 3px; }
+.eyebrow { color: #b6b495; font-size: 10px; font-weight: 750; letter-spacing: .16em; }
 
-html, body, #root {
-  width: 100%;
-  height: 100%;
-  margin: 0;
-  overflow: hidden;
-}
+.campaign { height: 100%; background: #20271f; display: flex; flex-direction: column; }
+.campaign-header { height: 78px; flex: none; display: flex; align-items: center; justify-content: space-between; padding: 0 30px; border-bottom: 1px solid #59604a; background: #252e25; }
+.campaign-header strong { display: block; font-family: Georgia, serif; font-size: 23px; letter-spacing: .07em; margin-top: 5px; }
+.campaign-header strong i { color: #d3b479; font-size: 14px; font-style: normal; letter-spacing: .22em; }
+.campaign-header-right { text-align: right; display: grid; gap: 5px; font-size: 10px; letter-spacing: .14em; color: #b6b495; }
+.campaign-header-right b { color: #ede8d3; }
+.map-layout { min-height: 0; flex: 1; display: flex; padding: 14px; gap: 14px; }
+.map-container { position: relative; overflow: hidden; flex: 1; min-width: 0; background: #c4d1c7; border: 1px solid #9b9f86; }
+.strategic-map { display: block; width: 100%; height: 100%; object-fit: cover; }
+.map-title { position: absolute; z-index: 1; top: 24px; left: 28px; color: #364332; pointer-events: none; }
+.map-title .eyebrow { color: #707962; }
+.map-title h1 { font: 30px Georgia, serif; margin: 6px 0; }
+.map-title p { font: 13px "Segoe UI", sans-serif; margin: 0; color: #596653; }
+.map-error { position: absolute; left: 24px; bottom: 45px; background: #701e18; color: white; padding: 10px; }
+.country-label, .sea-label { fill: #7e8773; font: bold 15px "Segoe UI", sans-serif; letter-spacing: .28em; opacity: .7; pointer-events: none; }
+.sea-label { fill: #708c87; font-size: 12px; }
+.route { stroke: #8d8370; stroke-width: 2; stroke-dasharray: 6 6; opacity: .85; }
+.captured-route { stroke: #627650; stroke-width: 3; stroke-dasharray: none; }
+.city { cursor: pointer; }
+.city-halo { fill: transparent; stroke: transparent; stroke-width: 2; }
+.city.selected .city-halo { fill: #f2dfad66; stroke: #f4e3b1; }
+.city-dot { fill: #9c6559; stroke: #f5eedb; stroke-width: 2.5; }
+.city.available .city-dot { fill: #d5a348; }
+.city.captured .city-dot { fill: #587549; }
+.city-name { font: bold 13px "Segoe UI", sans-serif; fill: #354037; paint-order: stroke; stroke: #e7e1ca; stroke-width: 3px; stroke-linejoin: round; }
+.map-legend { position: absolute; bottom: 18px; left: 22px; display: flex; gap: 16px; background: #eeebd9e8; color: #596451; padding: 9px 12px; font-size: 9px; font-weight: 800; letter-spacing: .08em; }
+.legend-dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 5px; }
+.allied { background: #587549; }.objective { background: #d5a348; }.enemy { background: #9c6559; }
+.mission-panel { width: 320px; flex: none; background: #e2dcc7; color: #333d2e; padding: 26px; display: flex; flex-direction: column; border: 1px solid #b1aa8f; }
+.mission-panel .eyebrow { color: #7b806b; }
+.mission-number { margin: 30px 0 24px; padding: 11px; border: 1px solid #bcb8a2; font: bold 13px Georgia, serif; letter-spacing: .16em; color: #757c67; display: flex; justify-content: space-between; }
+.mission-number span { font-size: 18px; color: #87916a; }
+.mission-label { font-size: 10px; color: #8b816a; font-weight: 800; letter-spacing: .14em; margin: 0; }
+.mission-panel h2 { font: 38px Georgia, serif; margin: 7px 0 12px; }
+.mission-description { color: #6a6d5e; line-height: 1.6; font-size: 14px; }
+.mission-divider { border-top: 1px solid #bdb8a2; margin: 16px 0; }
+.mission-detail { display: grid; gap: 4px; padding: 9px 0; }
+.mission-detail span { color: #90917a; font-size: 9px; font-weight: bold; letter-spacing: .14em; }
+.mission-detail b { font-size: 13px; font-weight: 600; }
+.campaign-message { color: #4a6841; font-size: 12px; line-height: 1.4; }
+.deploy-button { border: 0; background: #566a48; color: #fffbea; padding: 16px; font-size: 11px; font-weight: 800; letter-spacing: .13em; margin-top: auto; }
+.deploy-button:hover:not(:disabled) { background: #697e58; }
+.deploy-button:disabled { background: #aaa99a; cursor: not-allowed; }
+.mission-footnote { color: #92917f; font-size: 9px; letter-spacing: .06em; text-align: center; margin: 14px 0 0; }
 
-button {
-  border: 1px solid rgba(220, 215, 188, 0.42);
-  border-radius: 2px;
-  background: rgba(22, 28, 20, 0.92);
-  color: #eeeadd;
-  cursor: pointer;
-  font: 700 12px Inter, sans-serif;
-  letter-spacing: 0.12em;
-  padding: 11px 14px;
-}
-
-.battle-shell, .battle-canvas {
-  width: 100%;
-  height: 100%;
-}
-
-.battle-shell { position: relative; background: #20271d; }
+.battle-shell, .battle-canvas { width: 100%; height: 100%; }
+.battle-shell { position: relative; background: #3a4631; }
 .battle-canvas { display: block; touch-action: none; }
-
-.topbar {
-  position: absolute;
-  z-index: 2;
-  top: 0;
-  left: 0;
-  right: 0;
-  height: 68px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 10px 18px;
-  background: linear-gradient(180deg, rgba(13, 17, 12, 0.96), rgba(13, 17, 12, 0));
-  pointer-events: none;
+.battle-header { position: absolute; top: 0; left: 0; right: 0; display: flex; align-items: center; gap: 24px; min-height: 74px; padding: 12px 24px; background: linear-gradient(#1b231cf2, #1b231cc4 74%, transparent); pointer-events: none; }
+.battle-brand { flex: 1; }.battle-brand strong { display: block; font: bold 18px Georgia, serif; letter-spacing: .05em; margin-top: 5px; }.battle-brand strong i { font: 10px "Segoe UI", sans-serif; color: #b2b59b; letter-spacing: .12em; }
+.battle-objective { display: grid; gap: 5px; border-left: 1px solid #92968080; padding-left: 18px; font-size: 12px; }.battle-objective span { color: #b7b99f; font-size: 9px; letter-spacing: .12em; }
+.pause-button { pointer-events: auto; color: #f1ecdb; background: #303b2f; border: 1px solid #8e9876; font-size: 10px; font-weight: 800; letter-spacing: .1em; padding: 12px; }
+.battle-hint { position: absolute; top: 93px; left: 24px; padding: 12px 16px; background: #20291fe0; border-left: 3px solid #c0ae76; max-width: 280px; }.battle-hint p { font-size: 12px; margin: 6px 0 0; color: #e0dfcf; }
+.camera-guide { position: absolute; right: 20px; bottom: 144px; display: grid; gap: 6px; background: #20291fd9; padding: 12px; color: #d0d1bf; font-size: 10px; }.camera-guide b { color: #aaaF96; font-size: 9px; letter-spacing: .1em; }
+.company-bar { position: absolute; left: 16px; right: 16px; bottom: 14px; min-height: 112px; background: #20291ff2; border: 1px solid #707b5b; display: flex; gap: 12px; padding: 10px; box-shadow: 0 8px 26px #0006; }
+.company-label { display: flex; align-items: center; gap: 10px; padding: 0 12px; border-right: 1px solid #707b5b; }.company-label > span { font-size: 27px; color: #c8c194; }.company-label b, .company-label small { display: block; white-space: nowrap; font-size: 10px; letter-spacing: .1em; }.company-label small { color: #aaaF96; font-size: 8px; margin-top: 5px; }
+.unit-cards { display: flex; gap: 7px; flex: 1; min-width: 0; }
+.unit-card { display: flex; align-items: stretch; text-align: left; min-width: 0; width: 25%; color: #eeeadd; border: 1px solid #59644e; background: #394536; padding: 5px; gap: 8px; }.unit-card.is-selected { border-color: #e0cf8e; background: #536147; }.unit-card:disabled { filter: grayscale(1); opacity: .55; cursor: default; }
+.unit-portrait { background: linear-gradient(145deg, #7a8365, #4a5942); color: #e4e0c3; width: 55px; flex: none; display: grid; place-items: center; font: 32px Georgia, serif; border: 1px solid #8c9877; }
+.unit-portrait svg { display: block; width: 100%; max-height: 64px; }
+.unit-card-info { display: flex; flex-direction: column; justify-content: center; gap: 5px; overflow: hidden; }.unit-card-info b { font: bold 12px Georgia, serif; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }.unit-card-info small { font-size: 8px; color: #c1c6ac; white-space: nowrap; }.health-track { height: 4px; background: #242d23; }.health-track span { display: block; height: 100%; background: #b7c77f; }
+.selected-detail { display: grid; align-content: center; min-width: 90px; border-left: 1px solid #707b5b; padding-left: 12px; }.selected-detail small, .selected-detail span { font-size: 8px; color: #aeb59e; }.selected-detail b { font: 22px Georgia, serif; }
+.result { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: min(390px, 90vw); text-align: center; background: #202a20f7; border: 1px solid #929678; padding: 30px; box-shadow: 0 20px 70px #0009; }.result-star { color: #c7bd87; font-size: 36px; margin-top: 16px; }.result h2 { font: 25px Georgia, serif; margin: 12px 0; }.result p { font-size: 13px; color: #c2c4b2; margin-bottom: 26px; }.result .deploy-button { width: 100%; }
+@media (max-width: 1024px) {
+  .campaign-header { height: 58px; padding: 0 14px; }.campaign-header strong { font-size: 16px; }.campaign-header strong i { font-size: 10px; }.campaign-header .eyebrow, .campaign-header-right { display: none; }
+  .map-layout { padding: 7px; gap: 7px; }.mission-panel { width: 220px; padding: 15px; }.mission-number { margin: 12px 0; }.mission-panel h2 { font-size: 27px; }.mission-description { font-size: 12px; }.mission-detail { padding: 5px 0; }.map-title { top: 12px; left: 12px; }.map-title h1 { font-size: 21px; }.map-title p { display: none; }.map-legend { bottom: 7px; left: 7px; font-size: 8px; gap: 6px; }
+  .battle-header { min-height: 54px; padding: 8px 12px; gap: 8px; }.battle-brand strong { font-size: 13px; }.battle-brand .eyebrow { font-size: 8px; }.battle-brand strong i, .battle-objective span, .company-label, .selected-detail, .camera-guide { display: none; }.battle-objective { font-size: 10px; padding-left: 8px; }.pause-button { padding: 8px; font-size: 9px; }.battle-hint { top: 62px; left: 10px; padding: 8px; }.battle-hint .eyebrow { display: none; }.battle-hint p { margin: 0; font-size: 10px; }
+  .company-bar { left: 6px; right: 6px; bottom: 6px; min-height: 70px; padding: 5px; }.unit-cards { gap: 4px; }.unit-card { gap: 4px; padding: 3px; }.unit-portrait { width: 34px; font-size: 22px; }.unit-card-info b { font-size: 10px; }.unit-card-info small { font-size: 7px; }
 }
-
-.topbar button { pointer-events: auto; }
-.topbar strong { display: block; margin-top: 3px; font-size: 17px; letter-spacing: 0.08em; }
-
-.eyebrow {
-  display: block;
-  color: #aaa98e;
-  font-size: 10px;
-  font-weight: 800;
-  letter-spacing: 0.18em;
+@media (max-width: 600px) and (orientation: portrait) {
+  .map-layout { flex-direction: column; }.map-container { min-height: 45%; }.mission-panel { width: 100%; flex: 1; overflow: auto; }.mission-number, .mission-detail, .mission-divider, .mission-footnote { display: none; }.mission-panel h2 { margin: 4px 0; }.mission-description { margin: 4px 0 12px; }.deploy-button { padding: 12px; }
+  .battle-objective { display: none; }.unit-portrait { width: 25px; }.unit-card-info small { font-size: 6px; }.unit-card-info b { font-size: 8px; }
 }
-
-.unit-panel {
-  position: absolute;
-  z-index: 3;
-  left: 18px;
-  bottom: 18px;
-  width: 255px;
-  border-left: 3px solid #a9ad70;
-  background: rgba(18, 23, 16, 0.94);
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.28);
-  padding: 16px;
-}
-
-.unit-panel h1 {
-  margin: 5px 0 12px;
-  font-family: Georgia, serif;
-  font-size: 21px;
-  font-weight: 600;
-}
-
-.unit-panel dl { margin: 0; }
-.unit-panel dl div {
-  display: flex;
-  justify-content: space-between;
-  border-top: 1px solid rgba(220, 215, 188, 0.12);
-  padding: 7px 0;
-  font-size: 13px;
-}
-.unit-panel dt { color: #aaa98e; }
-.unit-panel dd { margin: 0; font-variant-numeric: tabular-nums; }
-
-.result {
-  position: absolute;
-  z-index: 5;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%);
-  min-width: 320px;
-  text-align: center;
-  background: rgba(18, 23, 16, 0.96);
-  border: 1px solid #77795a;
-  padding: 28px;
-  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
-}
-
-.result h2 {
-  margin: 8px 0 20px;
-  font-family: Georgia, serif;
-  font-size: 28px;
-}
-
-@media (max-width: 700px) {
-  .topbar { height: 60px; padding: 8px 10px; }
-  .topbar strong { font-size: 13px; }
-  .topbar button { padding: 9px; font-size: 10px; }
-  .unit-panel {
-    left: 8px;
-    bottom: 8px;
-    width: 210px;
-    padding: 10px;
-  }
-  .unit-panel h1 { font-size: 16px; }
-  .unit-panel dl div { padding: 5px 0; }
+@media (max-height: 500px) and (orientation: landscape) {
+  .campaign-header { height: 45px; }
+  .mission-panel { padding: 10px 12px; overflow-y: auto; }
+  .mission-number, .mission-divider, .mission-detail, .mission-footnote { display: none; }
+  .mission-panel h2 { font-size: 23px; margin: 4px 0; }
+  .mission-description { margin: 4px 0 8px; line-height: 1.3; }
+  .mission-panel .deploy-button { margin-top: auto; padding: 10px; }
+  .company-bar { min-height: 61px; }
+  .unit-card-info { gap: 3px; }
 }

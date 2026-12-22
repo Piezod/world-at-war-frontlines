@@ -4,11 +4,12 @@
 Build an extensible, browser-based WWII tactical strategy game. The simulation must remain independent from Babylon.js and React.
 
 ## Architecture
-- `src/core/simulation`: deterministic, fixed-timestep battle logic.
-- `src/battle`: React integration and Babylon.js rendering.
+- `src/core/simulation`: headless fixed-step battle logic and grid navigation. Determinism is not yet verified.
+- `src/battle`: React integration, procedural scenery and unit models.
 - `src/core/simulation/unitCatalog.ts`: static unit definitions.
 - `src/persistence` is reserved for versioned local saves.
-- `src/campaign` is reserved for strategic map and campaign state.
+- `src/campaign`: city coordinates, route graph and the strategic map. Campaign progress is currently in memory only.
+- `docs/ASSET_LICENSES.md`: sources and licenses for external assets.
 
 ## Commands
 - `npm ci`
@@ -23,14 +24,16 @@ Build an extensible, browser-based WWII tactical strategy game. The simulation m
 Add a `UnitDefinition` to `unitCatalog.ts`. Keep category-specific behavior generic in ECS-style systems. Add unit tests for movement, combat, and resources.
 
 ## Adding Cities or Factions
-Use future `src/campaign/cities` and `src/core/simulation/factions` modules; do not embed historical or faction data in rendering components.
+Add cities and symmetric route connections to `src/campaign/cities.ts`; do not embed city data in rendering components. Faction-specific definitions remain to be implemented.
 
 ## Constraints
 - Do not alter simulation rules without tests.
 - Do not use Babylon.js types in `src/core/simulation`.
-- Use fixed timesteps; render only interpolates/presents state.
+- Use fixed timesteps; do not put combat rules in the renderer. Interpolated rendering remains to be implemented.
 - Do not commit secrets or credentials.
 - Keep `main` buildable and deployed.
 
 ## Deployment
-GitHub Actions builds and deploys through Cloudflare Pages. Do not configure two production deployment systems.
+The existing Cloudflare Pages project uses Direct Upload. GitHub Actions currently
+validates changes but does not deploy them. Do not publish the visual revision
+until its acceptance criteria are met or configure duplicate deployment systems.

@@ -1,5 +1,11 @@
 # Roadmap
 
+## Current priority: visual and playable vertical slice
+- Replace stylized procedural units and environment with detailed, commercially usable assets.
+- Improve terrain materials, lighting, animation, unit feedback, smoke and explosions.
+- Verify complete battles and campaign transitions on desktop and mobile before deployment.
+- Persist campaign state and distinguish scenarios, factions and mission outcomes.
+
 ## Phase 0
 Repository, architecture, CI, and deployment setup.
 

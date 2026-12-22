@@ -25,6 +25,7 @@ export interface BattleUnit {
   faction: FactionId
   position: Vector2
   destination: Vector2 | null
+  path?: Vector2[]
   health: number
   ammo: number
   reloadRemaining: number
@@ -33,6 +34,7 @@ export interface BattleUnit {
   veteranLevel: number
   rotation: number
   selected?: boolean
+  targetId?: string
 }
 
 export interface BattleState {

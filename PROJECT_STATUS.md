@@ -17,15 +17,26 @@
 - TypeScript, lint, unit tests, production build, and desktop/mobile Playwright smoke tests pass locally.
 
 ## In Progress
-- Cloudflare Pages project and production deployment.
+- GitHub Actions does not currently deploy to Cloudflare Pages.
 - Visual verification and end-to-end browser tests.
+- The visual/gameplay revision adds a geographic campaign map, procedural battlefield,
+  composite units, selection, movement orders, grid navigation and simple combat effects.
+  Campaign progress is in memory only. This revision is not deployed.
+- Local validation: typecheck, lint, production build and 9 unit tests passed; Playwright
+  completed the map → battle → map flow in desktop and emulated mobile Chromium.
+  Screenshots were reviewed; further visual work is required.
 
 ## Known Limitations
 - German unit catalog currently reuses generic initial definitions and needs faction-specific data.
 - Cover, navigation, armor, fog of war, and formations are not implemented.
 - Models are Babylon primitives, not licensed historical assets.
+- The new composite models and vegetation remain visibly stylized placeholders; the requested
+  audiovisual quality is not yet reached. Infantry animation, effects, and terrain detail are basic.
+- No line-of-sight or cover rules, campaign persistence, true historical borders, or distinct German unit catalog.
+- Natural Earth boundaries are modern, not a reconstruction of 1944. All cities currently use the same battlefield.
+- Movement navigation uses a coarse grid; physics collisions and polished pathfinding are still missing.
 
 ## Next
-- Authenticate Wrangler, create the Cloudflare Pages project, and verify HTTP loading.
-- Replace primitive units with animated/instanced placeholder meshes.
-- Add robust tests for firing, health, ammo, victory, and defeat.
+- Replace stylized procedural assets with detailed commercially licensed models and animations.
+- Add cover, line of sight, distinct unit behavior, richer combat effects and persistent campaigns.
+- Re-run desktop/mobile battle and map-transition tests and review screenshots before deployment.
