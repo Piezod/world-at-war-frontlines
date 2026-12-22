@@ -4,7 +4,8 @@
 - Phase: 1 - Tactical combat prototype
 - Repository: https://github.com/Piezod/world-at-war-frontlines
 - Production URL: https://world-at-war-frontlines.pages.dev
-- Preview URL: https://217e83ba.world-at-war-frontlines.pages.dev
+- Previous deployment URL: https://217e83ba.world-at-war-frontlines.pages.dev
+- Cloudflare Pages: native Git integration connected to `Piezod/world-at-war-frontlines`; build `npm run build`, output `dist`, production branch `main`, automatic previews for all other branches.
 
 ## Completed
 - Independent GitHub repository created.
@@ -17,11 +18,11 @@
 - TypeScript, lint, unit tests, production build, and desktop/mobile Playwright smoke tests pass locally.
 
 ## In Progress
-- GitHub Actions does not currently deploy to Cloudflare Pages.
+- Cloudflare Pages now deploys directly from GitHub; keep GitHub Actions for CI and avoid duplicate deploy jobs.
 - Visual verification and end-to-end browser tests.
 - The visual/gameplay revision adds a geographic campaign map, procedural battlefield,
   composite units, selection, movement orders, grid navigation and simple combat effects.
-  Campaign progress is in memory only. This revision is not deployed.
+  Campaign progress is in memory only. Preview deployment of this revision is pending verification.
 - Local validation: typecheck, lint, production build and 9 unit tests passed; Playwright
   completed the map → battle → map flow in desktop and emulated mobile Chromium.
   Screenshots were reviewed; further visual work is required.
