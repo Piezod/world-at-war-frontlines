@@ -1,0 +1,10 @@
+{
+  "name": "World at War: Frontlines",
+  "short_name": "Frontlines",
+  "start_url": "/",
+  "display": "standalone",
+  "orientation": "landscape",
+  "background_color": "#141812",
+  "theme_color": "#141812",
+  "icons": []
+}
