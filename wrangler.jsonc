@@ -1,8 +1,5 @@
 {
   "name": "world-at-war-frontlines",
   "compatibility_date": "2026-12-22",
-  "pages_build_output_dir": "./dist",
-  "assets": {
-    "directory": "./dist"
-  }
+  "pages_build_output_dir": "./dist"
 }
